@@ -1,4 +1,4 @@
-// agent-agile-team — site giới thiệu: header dính, hiện dần, nút sao chép, menu màn hẹp, nền mạng lưới
+// agent-academy-team — site giới thiệu: header dính, hiện dần, nút sao chép, menu màn hẹp, nền mạng lưới
 (function(){
   var h=document.getElementById('siteHeader');
   if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',f,{passive:true});f();}
@@ -23,7 +23,7 @@
     btn.addEventListener('click',function(){
       var card=btn.closest('.code-card');var code=card&&card.querySelector('pre code');var txt=code?code.innerText:'';
       function flash(ok){btn.classList.toggle('done',ok);var l=btn.querySelector('.lbl');
-        if(l){l.textContent=ok?'Đã chép':'Không chép được';setTimeout(function(){btn.classList.remove('done');l.textContent='Sao chép';},1800);}}
+        if(l){l.textContent=ok?(document.documentElement.lang==='en'?'Copied':'Đã chép'):(document.documentElement.lang==='en'?'Copy failed':'Không chép được');setTimeout(function(){btn.classList.remove('done');l.textContent=document.documentElement.lang==='en'?'Copy':'Sao chép';},1800);}}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash(true)},function(){flash(false)});}
       else flash(false);
     });
@@ -34,7 +34,7 @@
   var btn=document.querySelector('.nav-toggle'), nav=document.getElementById('siteNav');
   if(!btn||!nav)return;
   function set(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
-    btn.setAttribute('aria-label',open?'Đóng menu':'Mở menu');}
+    btn.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Đóng menu':'Mở menu'));}
   btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('open'));});
   document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
