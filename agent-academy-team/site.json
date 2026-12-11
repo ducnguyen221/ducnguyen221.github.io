@@ -10,5 +10,6 @@
   ],
   "publishable": true,
   "version": "0.5.0",
-  "repository_access": "private"
+  "repository": "https://github.com/OPC-VN/agent-academy-team-public",
+  "repository_access": "public"
 }
