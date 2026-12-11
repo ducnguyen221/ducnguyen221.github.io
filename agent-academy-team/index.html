@@ -1,28 +1,86 @@
 <!doctype html>
-<html lang="vi" data-dn-default="system">
+
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-academy-team · Đội đào tạo cho AI agent</title>
-<meta name="description" content="agent-academy-team giúp AI agent hỗ trợ giảng viên: thiết kế khoá học, ra đề, chấm bài và viết nhận xét, review CV học viên, dựng tài liệu tra cứu nhanh. Giảng viên luôn duyệt cuối, dữ liệu học viên không rời tay giảng viên.">
-<meta name="theme-color" content="#2f6df6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="agent-academy-team · Đội đào tạo cho AI agent">
-<meta property="og:description" content="AI agent hỗ trợ giảng viên thiết kế khoá học, ra đề, chấm bài, viết nhận xét và review CV học viên — giảng viên luôn duyệt cuối.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://ducnguyen.vn/agent-academy-team/">
-<link rel="canonical" href="https://ducnguyen.vn/agent-academy-team/">
-<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="/assets/dn/v1/theme.js"></script>
-<link rel="stylesheet" href="/assets/dn/v1/buttons.css">
-<link rel="stylesheet" href="assets/site.css">
-<style>/* dn-scroll-fix: chặn kéo tuột quá cuối trang (overscroll/rubber-band) trên mobile */
-html { overscroll-behavior-y: none; }
+<meta name="opcos-site-template" content="index/1">
+<title>Agent Academy Team 0.5.0</title>
+<meta name="academy-version" content="0.5.0">
+<meta name="description" content="Design courses and review learner work with human oversight.">
+<style>
+:root {
+  --bg: #0b0b0e;
+  --bg-elevated: #111115;
+  --panel: #121216;
+  --panel-2: #18181d;
+  --rail: #0f0f12;
+  --active-nav: #161a22;
+  --text: #f4f4f6;
+  --text-soft: #b8b8c2;
+  --accent: #00d4ff;
+  --accent-cool: #38bdf8;
+  --accent-glow: rgba(0, 212, 255, .32);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+  --hover: rgba(255, 255, 255, .05);
+  --btn-light-bg: #f4f4f6;
+  --btn-light-fg: #0b0b0d;
+  --stage-bg: #07090e;
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --space-5: 16px;
+  --space-7: 256px;
+  --size-topbar: 54px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+  --shadow-focus: 0 0 0 2px var(--accent-glow);
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-stage: 0 24px 60px rgba(0, 0, 0, .55);
+  --bg-tint: var(--bg-elevated); --surface: var(--panel); --surface-2: var(--panel-2); --muted: var(--text-soft); --faint: var(--text-soft);
+  --accent-ink: var(--accent); --accent-weak: var(--hover); --accent-solid: var(--accent); --accent-solid-hover: var(--accent-cool); --on-accent: var(--btn-light-fg);
+  --code-bg: var(--stage-bg); --code-text: var(--text);
+  --radius: var(--radius-xl); --radius-xs: var(--radius-sm); --radius-pill: var(--radius-full);
+  --shadow-sm: var(--shadow-pop);
+  --sans: var(--font-sans); --mono: var(--font-mono);
+  --gutter: 22px; --maxw: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans); }
+a { color: var(--accent); }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+header.top { border-bottom: 1px solid var(--border); background: var(--bg-tint); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+header.top .brand { font-weight: 700; margin-right: auto; }
+nav a { font: 500 14.5px/1.4 var(--sans); text-decoration: none; color: var(--muted); padding: 4px 10px; border-radius: var(--radius-pill); }
+nav a:hover { background: var(--accent-weak); color: var(--accent-ink); }
+.lang a { font-size: 14.5px; font-weight: 600; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); text-decoration: none; }
+section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+.eyebrow { font: 600 12.5px/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 8px; }
+h1 { font: 800 clamp(30px, 5vw, 46px)/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 16px; }
+h2 { font: 800 clamp(26px, 4vw, 35px)/1.15 var(--sans); letter-spacing: -.02em; margin: 0 0 16px; }
+h3 { font: 700 18px/1.3 var(--sans); margin: 0 0 8px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.hero-img { display: block; max-width: 100%; height: auto; margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+.card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+pre { background: var(--code-bg); color: var(--code-text); border-radius: var(--radius-sm); padding: 16px; overflow-x: auto; font: 400 14px/1.6 var(--mono); }
+code { font-family: var(--mono); background: var(--surface-2); border-radius: var(--radius-xs); padding: 1px 6px; }
+pre code { background: none; padding: 0; }
+.btn { display: inline-block; margin-top: 16px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--accent-solid); color: var(--on-accent); font: 600 15px/1.2 var(--sans); text-decoration: none; }
+.btn:hover { background: var(--accent-solid-hover); }
+footer { background: var(--bg-tint); padding: 36px 0; font-size: 14.5px; color: var(--faint); }
+[hidden] { display: none !important; }
 </style>
+<link rel="canonical" href="https://ducnguyen.vn/agent-academy-team/">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:url" content="https://ducnguyen.vn/agent-academy-team/">
 <!-- Meta Pixel (ID 1717041732866196) - do tuong tac tu Facebook. Cong bo tai /privacy/.
      Chi chay tren ducnguyen.vn; ban doc offline (file://) va ban xem thu cuc bo khong gui gi. -->
 <script>if(location.hostname==='ducnguyen.vn'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1717041732866196');fbq('track','PageView');}</script>
@@ -31,148 +89,162 @@ html { overscroll-behavior-y: none; }
 <!-- End Meta Pixel -->
 </head>
 <body>
-<canvas id="netbg" aria-hidden="true"></canvas>
-
-<header class="site" id="siteHeader">
-  <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="agent-academy-team — trang chủ">
-      <img src="assets/logo.svg" width="30" height="30" alt="">
-      agent-academy-team
-    </a>
-    <nav class="nav-links" id="siteNav" aria-label="Các mục">
-      <a class="dn-m" href="https://ducnguyen.vn/">← ducnguyen.vn (trang chủ)</a>
-      <a href="#nang-luc">Năng lực</a>
-      <a href="#nguyen-tac">Nguyên tắc</a>
-      <a href="#truy-cap">Truy cập</a>
-          <button class="dn-m dn-theme-btn" type="button" data-dn-theme-toggle style="visibility:hidden" aria-label="Chuyển sang giao diện sáng"><span>Đổi giao diện sáng / tối</span></button>
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Agent Academy Team</span>
+    <nav aria-label="Sections" data-lang="en" hidden>
+      <a href="#intro">Intro</a>
+      <a href="#install">Install</a>
+      <a href="#usage">Usage</a>
+      <a href="#features">Features</a>
+      <a href="#docs">Docs</a>
+      <a href="#license">License</a>
     </nav>
-    <a class="btn btn-ghost btn-sm dn-home" href="https://ducnguyen.vn/" aria-label="ducnguyen.vn — về trang chủ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="dn-home-t">ducnguyen.vn</span></a>
-    <button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle style="visibility:hidden" aria-label="Chuyển sang giao diện sáng"></button>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+    <nav aria-label="Điều hướng" data-lang="vi">
+      <a href="#intro">Giới thiệu</a>
+      <a href="#install">Cài đặt</a>
+      <a href="#usage">Cách dùng</a>
+      <a href="#features">Tính năng</a>
+      <a href="#docs">Tài liệu</a>
+      <a href="#license">Giấy phép</a>
+    </nav>
+    <div class="lang">
+      <a href="#" data-lang-link="en">EN</a>
+      <a href="#" data-lang-link="vi">VI</a>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main class="wrap">
+  <section id="intro">
+    <span id="top"></span>
+    <div data-lang="en" hidden>
+      <p class="eyebrow">AGENT ACADEMY TEAM · 0.5.0</p>
+      <h1>Bring learning plans to life</h1>
+      <p class="lead">Design a course around clear objectives, prepare learning materials, and review evidence with an instructor in control.</p>
+    </div>
+    <div data-lang="vi">
+      <p class="eyebrow">AGENT ACADEMY TEAM · 0.5.0</p>
+      <h1>Từ giáo án đến học liệu</h1>
+      <p class="lead">Thiết kế khóa học theo mục tiêu rõ ràng, chuẩn bị học liệu và đánh giá theo minh chứng, với giảng viên giữ quyền quyết định.</p>
+    </div>
+  </section>
 
-<!-- ======= HERO ======= -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="hero-badge">
-          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span>
-          <span>Đội đào tạo cho AI agent</span>
-        </span>
-        <h1>Bớt việc lặp lại.<br><span class="hl">Dành thời gian để dạy và kèm học viên.</span></h1>
-        <p class="lead">AI agent lo phần soạn đề cương, ra đề, chấm bài và viết nhận xét theo tiêu chí rõ ràng. Giảng viên giữ quyền quyết định cuối cùng.</p>
-        <p class="sub">Dự án đang <b>private</b> — liên hệ tác giả nếu bạn muốn dùng thử hoặc hợp tác.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#nang-luc">Xem agent làm được gì</a>
-          <a class="btn btn-ghost" href="https://ducnguyen.vn/">Về ducnguyen.vn</a>
-        </div>
-        <div class="tech-badges">
-          <span class="tb"><span class="g"></span>Claude Code · Codex · Antigravity</span>
-        </div>
-      </div>
-      <ul class="benefits reveal" aria-label="Lợi ích">
-        <li><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span><b>Thiết kế khoá học</b> từ mục tiêu đến bài tập.</span></li>
-        <li><span class="bi gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span><b>Chấm bài nhất quán,</b> nhận xét cụ thể, dễ hành động.</span></li>
-        <li><span class="bi ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Dữ liệu học viên</b> luôn ở trong tay giảng viên.</span></li>
-        <li><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span><b>Giảng viên duyệt cuối</b> trước khi gửi học viên.</span></li>
-      </ul>
+  <section id="install">
+    <span id="truy-cap"></span>
+    <div data-lang="en" hidden>
+      <h2>Install</h2>
+      <p>Academy is distributed through a private repository. If you already have an authorized checkout or ZIP, use the guide to set up your workspace and check the first lesson.</p>
     </div>
-  </div>
-</section>
+    <div data-lang="vi">
+      <h2>Cài đặt</h2>
+      <p>Academy được phân phối qua kho riêng tư. Nếu đã có bản sao kho hoặc ZIP được cấp quyền, dùng hướng dẫn để cấu hình workspace và thử giáo án đầu tiên.</p>
+    </div>
+  </section>
 
-<!-- ======= NĂNG LỰC ======= -->
-<section id="nang-luc" style="padding-top:24px">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow"><span class="dot"></span>Năng lực</span>
-      <h2>Agent đỡ những phần việc nào</h2>
-      <p>Từ lúc lên ý tưởng khoá học đến khi trả nhận xét cho từng học viên.</p>
+  <section id="usage">
+    <span id="nguyen-tac"></span>
+    <div data-lang="en" hidden>
+      <h2>Usage</h2>
+      <p>Start with an approved lesson plan. Check objectives, session timing and audience before generating Word or PowerPoint materials. See the synthetic offline example below.</p>
+      <pre><code>LESSON-PLAN.md → review → learning materials</code></pre>
     </div>
-    <div class="links reveal">
-      <div class="lcard"><h3>Thiết kế khoá học</h3><p>Từ mục tiêu học tập đến đề cương, bài giảng, bài tập và case study, theo các khung thiết kế giảng dạy quen thuộc.</p></div>
-      <div class="lcard"><h3>Ra đề và đánh giá</h3><p>Soạn đề thi, câu hỏi trắc nghiệm và tiêu chí chấm bám sát mục tiêu khoá học.</p></div>
-      <div class="lcard"><h3>Chấm bài và viết nhận xét</h3><p>Chấm dự án học viên theo thang tiêu chí rõ ràng, viết nhận xét cụ thể kèm hướng cải thiện.</p></div>
-      <div class="lcard"><h3>Chấm bài Power BI</h3><p>Hỗ trợ giảng viên chấm bài báo cáo Power BI của cả lớp một cách nhất quán.</p></div>
-      <div class="lcard"><h3>Review CV học viên</h3><p>Nhận xét CV theo góc nhìn nhà tuyển dụng ngành dữ liệu và gợi ý cách sửa.</p></div>
-      <div class="lcard"><h3>Tài liệu tra cứu nhanh</h3><p>Dựng trang cheatsheet gọn gàng để học viên ôn lại kiến thức.</p></div>
-      <div class="lcard"><h3>Tổng quan tài liệu</h3><p>Tìm, đọc và đánh giá tài liệu học thuật làm nền cho bài giảng hay nghiên cứu.</p></div>
+    <div data-lang="vi">
+      <h2>Cách dùng</h2>
+      <p>Bắt đầu từ giáo án đã duyệt. Kiểm mục tiêu, thời lượng và đối tượng trước khi tạo học liệu Word hoặc PowerPoint. Xem ví dụ giả lập ngoại tuyến bên dưới.</p>
+      <pre><code>LESSON-PLAN.md → review → learning materials</code></pre>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ======= NGUYÊN TẮC ======= -->
-<section id="nguyen-tac" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow"><span class="dot"></span>Nguyên tắc</span>
-      <h2>Agent hỗ trợ, con người quyết định</h2>
-    </div>
-    <div class="blocks reveal">
-      <div class="block">
-        <h3>Dữ liệu học viên ở ngoài</h3>
-        <p>Bài làm, điểm số và thông tin cá nhân không bao giờ nằm trong bộ công cụ — giảng viên giữ.</p>
-      </div>
-      <div class="block gold">
-        <h3>Giảng viên duyệt cuối</h3>
-        <p>Agent đề xuất điểm và nhận xét; con người xem lại và xác nhận trước khi gửi đi.</p>
-      </div>
-      <div class="block ok">
-        <h3>Chạy trên nhiều AI agent</h3>
-        <p>Cùng một bộ năng lực dùng được với các trợ lý AI phổ biến như Claude Code, Codex và Antigravity.</p>
+  <section id="features">
+    <span id="nang-luc"></span>
+    <div data-lang="en" hidden>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Course design</h3><p>Connect objectives, activities and evidence in one lesson plan.</p></div>
+        <div class="card"><h3>Office materials</h3><p>Prepare editable documents and slides; validate the output before sharing.</p></div>
+        <div class="card"><h3>Project feedback</h3><p>Review work against criteria and evidence; an instructor approves the final feedback.</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ======= TRUY CẬP ======= -->
-<section class="final" id="truy-cap">
-  <div class="wrap reveal">
-    <h2>Quan tâm tới agent-academy-team?</h2>
-    <p>Dự án riêng, mã nguồn không công khai. Liên hệ tác giả nếu bạn muốn dùng thử cho lớp học hoặc hợp tác.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="https://ducnguyen.vn/profile/">Liên hệ tác giả</a>
-      <a class="btn btn-ghost" href="https://ducnguyen.vn/">Về ducnguyen.vn</a>
+    <div data-lang="vi">
+      <h2>Tính năng</h2>
+      <div class="grid">
+        <div class="card"><h3>Thiết kế khóa học</h3><p>Nối mục tiêu, hoạt động và minh chứng trong một giáo án.</p></div>
+        <div class="card"><h3>Học liệu Office</h3><p>Chuẩn bị tài liệu và slide chỉnh sửa được; kiểm tra trước khi chia sẻ.</p></div>
+        <div class="card"><h3>Nhận xét dự án</h3><p>Đánh giá theo tiêu chí và minh chứng; giảng viên duyệt nhận xét cuối cùng.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section id="docs">
+    <div data-lang="en" hidden>
+      <h2>Documentation</h2>
+      <p>Set up a workspace, then validate one approved lesson plan to create editable learning materials.</p>
+      <a class="btn" href="#guide">Installation and usage</a>
+      <a class="btn" href="media/workflow-demo.html">Offline example</a>
+    </div>
+    <div data-lang="vi">
+      <h2>Tài liệu</h2>
+      <p>Chọn workspace, kiểm giáo án đã duyệt rồi xuất học liệu có thể chỉnh sửa.</p>
+      <a class="btn" href="#guide">Cài đặt và sử dụng</a>
+      <a class="btn" href="media/workflow-demo.html">Ví dụ ngoại tuyến</a>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div data-lang="en" hidden>
+      <h2>Installation and first lesson</h2>
+      <ol>
+        <li>Open the Academy 0.5.0 checkout or unpack the ZIP provided to you. Check that Python and OfficeCLI are on your PATH.</li>
+        <li>For Claude Code or Codex, register that directory as the local marketplace and install <code>agent-academy-team@agent-academy-team</code>.</li>
+        <li>Create a workspace outside the plugin. Copy the workspace README from <code>skills/course-design/assets/WORKSPACE-README.md</code> and update the relative paths for your folders.</li>
+        <li>From the checkout root, validate an approved lesson plan before generating Word documents and PowerPoint slides.</li>
+      </ol>
+      <pre><code>python -B scripts/course_materials.py validate "path/to/LESSON-PLAN.md"</code></pre>
+      <p>With <a href="https://github.com/OPC-VN/opcos">OpcOS</a>, use the managed Academy station or point the plugin to a separate workspace. Review each learner version in Office before distribution.</p>
+    </div>
+    <div data-lang="vi">
+      <h2>Cài đặt và thử giáo án đầu tiên</h2>
+      <ol>
+        <li>Mở bản sao Academy 0.5.0 hoặc giải nén ZIP đã được cấp. Kiểm tra Python và OfficeCLI có trong PATH.</li>
+        <li>Trong Claude Code hoặc Codex, đăng ký thư mục đó làm marketplace cục bộ rồi cài <code>agent-academy-team@agent-academy-team</code>.</li>
+        <li>Tạo workspace ngoài thư mục plugin. Sao README mẫu từ <code>skills/course-design/assets/WORKSPACE-README.md</code> và chỉnh đường tương đối theo các thư mục đang dùng.</li>
+        <li>Từ gốc bản sao, kiểm giáo án đã duyệt trước khi xuất tài liệu Word và slide PowerPoint.</li>
+      </ol>
+      <pre><code>python -B scripts/course_materials.py validate "path/to/LESSON-PLAN.md"</code></pre>
+      <p>Khi dùng cùng <a href="https://github.com/OPC-VN/opcos">OpcOS</a>, chọn trạm Academy đã cấu hình hoặc chỉ định workspace riêng. Mở bản học viên trong Office để rà nội dung trước khi chia sẻ.</p>
+    </div>
+  </section>
+
+  <section id="license">
+    <div data-lang="en" hidden>
+      <h2>License and author</h2>
+      <p>Released under the MIT license. Author: Nguyễn Quang Đức (<a href="https://opc-os.one/">opc-os.one</a>).</p>
+    </div>
+    <div data-lang="vi">
+      <h2>Giấy phép và tác giả</h2>
+      <p>Phát hành theo giấy phép MIT. Tác giả: Nguyễn Quang Đức (<a href="https://opc-os.one/">opc-os.one</a>).</p>
+    </div>
+  </section>
 </main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="index.html" aria-label="agent-academy-team — trang chủ">
-          <img src="assets/logo.svg" width="30" height="30" alt="">
-          agent-academy-team
-        </a>
-        <p class="foot-tag">Đội đào tạo cho AI agent: thiết kế khoá học, ra đề, chấm bài và nhận xét — giảng viên duyệt cuối.</p>
-      </div>
-      <div class="foot-links">
-        <div class="foot-col">
-          <b>Trang này</b>
-          <a href="#nang-luc">Năng lực</a>
-          <a href="#nguyen-tac">Nguyên tắc</a>
-          <a href="#truy-cap">Truy cập</a>
-        </div>
-        <div class="foot-col">
-          <b>ducnguyen.vn</b>
-          <a href="https://ducnguyen.vn/">Trang chủ</a>
-          <a href="https://ducnguyen.vn/agent-agile-team/">agent-agile-team</a>
-        </div>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Nguyễn Quang Đức (Tobi)</span>
-      <span class="lic">Dự án private · bảo lưu mọi quyền</span>
-    </div>
+    <span data-lang="en" hidden>MIT license. Nguyễn Quang Đức. Part of OpcOS.</span>
+    <span data-lang="vi">Giấy phép MIT. Nguyễn Quang Đức. Part of OpcOS.</span>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script>
+(function () {
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-lang]").forEach(function (el) { el.hidden = el.getAttribute("data-lang") !== lang; });
+  }
+  document.querySelectorAll("[data-lang-link]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); setLang(a.getAttribute("data-lang-link")); });
+  });
+})();
+</script>
 </body>
 </html>
