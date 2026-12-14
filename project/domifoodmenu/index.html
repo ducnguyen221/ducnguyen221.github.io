@@ -69,9 +69,9 @@ main{width:var(--width);margin:auto;padding:var(--top) 0 var(--foot)}
 .plateTop img{width:58px;filter:drop-shadow(0 2px 7px #39030f88)}.zoom{border:1px solid #ffead09e;border-radius:50%;width:44px;height:44px;backdrop-filter:blur(7px);background:#25000840}
 .chapter .paperHead h2{font-size:clamp(36px,3.4vw,54px)}
 .list{display:flex;flex-direction:column;justify-content:center;flex:1}
-.item{display:grid;grid-template-columns:auto 1fr;position:relative;align-items:center;gap:15px;flex:1;max-height:155px;min-height:76px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.item:last-child{border-bottom:none}.item:before{content:"";position:absolute;inset:3px -12px;z-index:0;background:linear-gradient(90deg,#ead5ac60,#ead5ac20);opacity:0;transition:opacity .25s;pointer-events:none}
-.item.chosen:before,.item:hover:before{opacity:1}
+.item{display:grid;cursor:pointer;touch-action:manipulation;grid-template-columns:auto 1fr;position:relative;align-items:center;gap:15px;flex:1;max-height:155px;min-height:76px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:none}.item:before{content:"";position:absolute;inset:3px -12px;z-index:0;background:linear-gradient(90deg,#ead5ac60,#ead5ac20);opacity:0;transition:opacity .25s;pointer-events:auto}
+.item.chosen:before,.item:hover:before,.item:focus-within:before{opacity:1}
 .item>*{position:relative;min-width:0}
 .thumb img{width:clamp(52px,min(5vw,7vh),78px);aspect-ratio:1;border-radius:50%}.thumb{border-radius:50%}
 .chosen .thumb{box-shadow:0 0 0 2px var(--ivory),0 0 0 3px #985f24}
@@ -261,8 +261,8 @@ const img=g=>images[current(g).img];
 const origin=g=>`<button class="origin" data-country="${g.origin}">${icon('pin')}${g.origin}</button>`;
 function row(g,atlas=false){
  const v=current(g),multi=g.variants.length>1,op=atlas?'data-show':'data-pick';
- return `<div class="item" data-id="${g.id}"><button class="thumb" data-show="${g.id}" aria-label="Xem ảnh ${g.name} · ${g.origin}"><img src="${img(g)}" alt=""></button>
- <div><button class="leader" ${op}="${g.id}"><strong>${g.name}</strong><i></i><span class="cost">${money(v.price)}</span></button>
+ return `<div class="item" data-id="${g.id}"><span class="thumb"><img src="${img(g)}" alt=""></span>
+ <div><button class="leader" ${op}="${g.id}" aria-label="${g.name} · ${g.origin} · ${rate(v)}"><strong>${g.name}</strong><i></i><span class="cost">${money(v.price)}</span></button>
  <div class="info">${atlas?'':origin(g)}<span>${g.brand}</span>
  ${multi?`<div class="sizes">${g.variants.map(a=>`<button data-size="${a.id}" aria-label="${unit(a)}, ${rate(a)}" aria-pressed="${v===a}">${short(a)}</button>`).join('')}</div>`:`<span class="unit">${unit(v)}</span>`}</div></div></div>`
 }
@@ -391,7 +391,8 @@ function update(){
  lastY=scrollY
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');
+ // Khoảng trống và ảnh dùng chung thao tác với tên món. Nút riêng giữ chức năng của nó.
+ const b=e.target.closest('button') || e.target.closest('.item')?.querySelector('.leader');
  if(!b){if(e.target===dialog)dialog.close();return}
  const d=b.dataset;
  if('go'in d){
