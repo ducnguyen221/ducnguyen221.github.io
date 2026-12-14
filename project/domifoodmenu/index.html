@@ -156,6 +156,36 @@ nav .brand{font-size:14px}.brand img{width:30px}.tocRow{gap:10px}.tocRow strong{
 }
 @media(max-width:349px){#dots button{width:15px}.tocRow .roman{display:none}nav .rail>div{gap:0}.turn button{width:30px;min-height:30px}}
 @media(prefers-reduced-motion:reduce){*,html{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Ba ảnh trong cùng một bố cục, giữ nguyên nhãn trên từng sản phẩm. */
+.plate.intro{background:#420714}
+.plate.intro:after{display:none}
+.montage{position:absolute;inset:0 0 27%;isolation:isolate;overflow:hidden;background:#420714}
+.montage .table{height:100%;position:absolute;inset:0;filter:blur(22px);transform:scale(1.24);opacity:.88;z-index:-1}
+.montage:after{content:"";position:absolute;pointer-events:none;inset:0;z-index:2;background:linear-gradient(180deg,#25000645,transparent 22%,transparent 76%,#420714 100%)}
+.shot{display:block;position:absolute;inset:auto;width:57%;height:64%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 16%,#000 80%,transparent);mask-composite:intersect}
+.shot img{height:100%;object-fit:cover;transition:scale .6s ease}
+.shot:nth-of-type(1){top:-1%;left:-3%;rotate:-5deg}
+.shot:nth-of-type(2){top:-2%;right:-3%;rotate:6deg}
+.shot:nth-of-type(3){top:33%;left:19%;width:62%;height:68%;rotate:-3deg;clip-path:polygon(7% 27%,82% 16%,100% 26%,100% 100%,0 100%,0 32%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent 14%,#000 29%,#000 80%,transparent);mask-composite:intersect}
+.shot:focus-visible img,.shot:hover img{scale:1.075}.shot:focus-visible{outline-offset:-38px}
+.plate.intro .caption{position:relative;background:linear-gradient(transparent,#420714 17%);padding:24px 8% 6%;pointer-events:none}
+.intro .caption h3{margin:6px 0 12px}
+.intro .caption p{font-size:clamp(16px,1.16vw,20px);line-height:1.52;max-width:54ch;color:#fff2df;text-wrap:pretty}
+.backOverview{border:1px solid #ffead09e;border-radius:26px;color:var(--ivory);background:#350410b5;min-height:42px;padding:0 15px;font-size:14px;backdrop-filter:blur(10px);margin-left:auto;margin-right:10px}
+.backOverview:hover{background:var(--wine)}.backOverview svg{width:18px}
+.plateTop{z-index:3;pointer-events:none}.plateTop button{pointer-events:auto}
+@media(max-width:900px) and (min-width:741px){
+ .montage{inset:0 0 30%;background:radial-gradient(#68091e,#420714)}.montage .table{opacity:.42}.shot{height:auto;aspect-ratio:1;width:67%}.shot:nth-of-type(1){left:0;top:0}.shot:nth-of-type(2){right:0;top:28%;z-index:1}.shot:nth-of-type(3){left:0;top:53%;height:auto;width:69%;z-index:2}
+}
+@media(max-width:740px){
+ .plate.intro{height:clamp(404px,109vw,560px)}.montage{bottom:31%}
+ .plate.intro .caption{padding:18px 6.5% 20px}
+ .intro .caption h3{margin:4px 0 7px;font-size:30px}
+ .intro .caption p{font-size:15px;line-height:1.42}
+ .backOverview{padding-inline:12px;gap:6px;font-size:13px}
+}
+
 @page{size:A4 portrait;margin:0}
 @media print{
 html,body{margin:0;padding:0;scroll-padding:0;background:#fff;color:#35131a;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:visible!important}
@@ -230,7 +260,7 @@ const ch=[
 ];
 const groups=[0,1,3,4,5,6],intro=['Khay 300 g, 500 g & bò xay','Mỹ, Canada, Việt Nam, Úc & Brazil','Black Angus & Homestead','Na Uy & Chile','Sò điệp, bào ngư & cá tuyết','Lươn, cá trích & gừng hồng'];
 const names=['Mục lục',...ch.map(c=>c[0]),'Xuất xứ'];
-const by=id=>items.find(g=>g.id===Number(id)),choice={},active=ch.map(c=>c[1][0]);
+const by=id=>items.find(g=>g.id===Number(id)),choice={},active=ch.map(()=>null);
 const current=g=>g.variants.find(v=>v.id===choice[g.id])||g.variants[0];
 const paths={
 menu:'M3 6h18M3 12h18M3 18h13',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
@@ -272,11 +302,43 @@ function caption(g){
  const v=current(g);
  return `<div class="mini">${g.origin} &nbsp; · &nbsp; ${g.brand}</div><h3>${g.name}</h3><div class="captionLine"><span>${v.weigh?v.spec:unit(v)}</span><b>${rate(v)}</b></div>`
 }
+const features=[
+ [[20,32,27],'Ba chỉ cuộn, lõi vai và gầu bò thái lát cho bữa lẩu. Bắp bò và thịt bò xay gợi thêm lựa chọn cho bữa cơm nhà.'],
+ [[5,4,3],'Ba chỉ bò Mỹ và Canada xen những dải mỡ mỏng. Lõi vai từ Mỹ, Canada và Việt Nam có thớ nạc dày hơn.'],
+ [[9,11,8],'Bắp bò, dẻ sườn dài và ba chỉ dạng tấm hoặc ghép từ Úc và Brazil. Quy cách đóng khối thay đổi theo từng phần thịt.'],
+ [[17,19,16],'Từ thăn nội, thăn ngoại đến nạc lưng và diềm bụng. Khám phá các phần thịt bò Úc của Homestead và dòng Black Angus của Coroong.'],
+ [[37,35,33],'Cá hồi Na Uy có phi lê tươi, lườn và đầu xương. Cá hồi Chile được cấp đông dạng phi lê hoặc cắt khúc.'],
+ [[45,42,47],'Cồi sò điệp hai cỡ, sò điệp nguyên con, bào ngư và cá tuyết Canada. Cá tuyết có cả dạng nguyên con và khay cắt khúc.'],
+ [[44,31,43],'Lươn Nhật, cá trích ép trứng và gừng hồng. Vị chua dịu của gừng giúp cân bằng vị béo của cá.']
+];
+function montage(index){
+ const picks=features[index][0].map(by);
+ return `<div class="montage"><img class="table" src="${img(picks[0])}" alt="">${picks.map(g=>`<button class="shot" data-feature="${g.id}" aria-label="Xem ${g.name} · ${g.origin}"><img src="${img(g)}" alt="${g.name}"></button>`).join('')}</div>`
+}
+function introCaption(index){
+ const [name,,region]=ch[index];
+ return `<div class="mini">Chương ${num([1,2,2,3,4,5,6][index])}${region?' · '+region:''}</div><h3>${name}</h3><p>${features[index][1]}</p>`
+}
+function overview(index,restoreFocus=true){
+ const section=sections[index+1],plate=section.querySelector('.plate');
+ active[index]=null;
+ section.querySelectorAll('.chosen').forEach(el=>el.classList.remove('chosen'));
+ plate.classList.add('intro');
+ plate.querySelectorAll('.zoom,.backOverview,.mainImage').forEach(el=>el.hidden=true);
+ plate.querySelector('.montage').hidden=false;
+ plate.querySelector('.caption').innerHTML=introCaption(index);
+ revealIntro(plate);
+ if(restoreFocus)plate.querySelector('.shot').focus({preventScroll:true})
+}
+function revealIntro(plate){
+ plate.querySelectorAll('.shot img').forEach((el,i)=>flow(el,[{opacity:0,scale:1.08,translate:'0 14px'},{opacity:1,scale:1,translate:'0 0'}],580,i*85));
+ flash(plate.querySelector('.caption'))
+}
 function chapter([name,ids,region],i){
- const g=by(ids[0]),n=[1,2,2,3,4,5,6][i];
- return `<section class="spread chapter" id="page${i+1}"><div class="plate">
- <img class="mainImage" src="${img(g)}" alt="${g.name}"><div class="plateTop"><img src="${images.logo}" alt=""><button class="zoom" aria-label="Xem chi tiết" data-show="${g.id}">${icon('zoom')}</button></div>
- <div class="caption" aria-live="polite">${caption(g)}</div></div>
+ const n=[1,2,2,3,4,5,6][i];
+ return `<section class="spread chapter" id="page${i+1}"><div class="plate intro">
+ ${montage(i)}<img class="mainImage" alt="" hidden><div class="plateTop"><img src="${images.logo}" alt=""><button class="backOverview" data-overview="${i}" hidden>${icon('prev')} Tổng quan chương</button><button class="zoom" aria-label="Xem chi tiết" hidden>${icon('zoom')}</button></div>
+ <div class="caption" aria-live="polite">${introCaption(i)}</div></div>
  <div class="paper"><div class="paperHead"><div class="kicker">Chương ${num(n)}${region?'　·　'+region:''}</div><h2>${name}</h2>${ornament}</div>
  <div class="list">${ids.map(id=>row(by(id))).join('')}</div>
  <div class="pageEnd"><span class="pricesNote">${i===3?'Giá theo thời điểm, vui lòng liên hệ.':'Giá chưa gồm phí giao hàng.'}</span><button data-go="${i+2}">${i===1?'Úc & Brazil':names[i+2]} ${icon('next')}</button></div></div></section>`
@@ -347,13 +409,17 @@ function highlight(g,force=false){
  const index=ch.findIndex(c=>c[1].includes(g.id)),section=sections[index+1];
  if(active[index]===g.id&&!force)return;
  active[index]=g.id;
+ const plate=section.querySelector('.plate');
+ plate.classList.remove('intro');
+ plate.querySelector('.montage').hidden=true;
+ plate.querySelectorAll('.mainImage,.backOverview,.zoom').forEach(el=>el.hidden=false);
  section.querySelectorAll('.item').forEach(el=>el.classList.toggle('chosen',+el.dataset.id===g.id));
  const image=section.querySelector('.mainImage'),cap=section.querySelector('.caption');
  image.src=img(g);image.alt=g.name;cap.innerHTML=caption(g);
  section.querySelector('.zoom').dataset.show=g.id;
- if(force!==2)changePlate(image,cap)
+ changePlate(image,cap)
 }
-active.forEach(id=>highlight(by(id),2));
+
 function choose(btn){
  const g=by(btn.closest('[data-id]').dataset.id);
  choice[g.id]=+btn.dataset.size;
@@ -399,9 +465,12 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if('go'in d){
  if(+d.go===8)atlas();
+ if(b.closest('.toc')&&active[+d.go-1])overview(+d.go-1,false);
  scrollPage(+d.go,small()&&b.id==='tocBtn'?$('#contents'):null)
  }else if('country'in d)changeCountry(d.country,!!b.closest('#page8'));
  else if('reset'in d)changeCountry(null,true);
+ else if('overview'in d)overview(+d.overview);
+ else if('feature'in d){highlight(by(d.feature));b.closest('.plate').querySelector('.backOverview').focus({preventScroll:true})}
  else if('show'in d)detail(by(d.show));
  else if('size'in d)choose(b);
  else if('pick'in d){
@@ -450,6 +519,8 @@ function reveal(e,d){
  flow(e,[{translate:'26px 5px',opacity:.1},{translate:'0 0',opacity:1}],530,d)
 }
 function unfold(sec){
+ const intro=sec.querySelector('.plate.intro');
+ if(intro)revealIntro(intro);
  const right=sec.querySelector('.paper'),left=sec.firstElementChild;
  flow(right,[{transformOrigin:'left',transform:'perspective(1500px) rotateY(-14deg)',filter:'brightness(.82)'},{transformOrigin:'left',transform:'perspective(1500px) rotateY(0deg)',filter:'brightness(1)'}],740);
  flow(left.querySelector('.mainImage,.coverPhoto'),[{scale:'1.09',opacity:.6},{scale:'1',opacity:1}],1100);
